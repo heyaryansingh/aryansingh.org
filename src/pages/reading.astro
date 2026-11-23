@@ -130,10 +130,13 @@ function dateLabel(b: Read) {
                                                 title={`${book.data.rating} / 5`}
                                             >
                                                 {"★".repeat(
-                                                    Math.round(
+                                                    Math.floor(
                                                         book.data.rating,
                                                     ),
-                                                )}
+                                                ) +
+                                                    (book.data.rating % 1 >= 0.5
+                                                        ? "½"
+                                                        : "")}
                                             </span>
                                         )
                                     }

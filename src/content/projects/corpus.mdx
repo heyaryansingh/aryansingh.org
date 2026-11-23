@@ -1,0 +1,38 @@
+---
+title: "Corpus"
+tagline: "One truth for every tool and every AI"
+description: "The shared knowledge layer for a company: Corpus connects CRM, billing, support, trackers and AI tools into one verified graph, catches where they disagree and what it costs, fixes it inside the tools under rules you set, and checks every fix landed."
+category: "ai"
+status: "active"
+year: "2026"
+demo: "https://corpuslabs.org"
+closedSource: true
+techStack: ["TypeScript", "Node.js", "React", "PostgreSQL", "pgvector", "MCP", "Anthropic SDK", "AWS", "Terraform", "Cloudflare"]
+problem: "Every company's truth is split across tools that never check each other. The CRM says a renewal closed, billing never sent the invoice, and the AI tools repeat whichever source they read last - so money leaks quietly until the quarter closes."
+solution: "Built Corpus as one verified company graph: it matches the same customer, person and deal across every connected tool, keeps the source on every fact, prices each disagreement in dollars, drafts the fix inside the source tool under an autonomy setting, and re-reads the tool on the next pass to confirm the fix actually landed."
+learnings:
+  - "Provenance has to be a first-class field, not metadata: when every fact carries the tool it came from, when it was read and who changed it, disagreements become checkable findings instead of vague 'data quality' problems."
+  - "Trust in an autonomous operator is earned per kind of action: fixes people approved repeatedly, and that verifiably landed each time, can graduate to running without asking - and that permission stays revocable."
+  - "Counting only verified outcomes (money whose finding actually cleared on the next read) keeps the system honest; a drafted fix is not a recovered dollar."
+order: 20
+---
+
+Corpus is the shared knowledge layer for a company - one truth that every tool and every AI reads from. It started as Lab Link, a local-first operating system for research labs, and grew into a general platform once the same problem showed up everywhere: each tool holds part of the truth, and none of them checks the others.
+
+## one verified graph
+
+Corpus connects the stack a company already pays for - CRM (HubSpot, Salesforce), billing (Stripe, QuickBooks), support (Zendesk, Intercom), trackers (Linear, Jira, GitHub), chat and docs - with read access to start. It resolves the same account, person and deal across every tool into one graph, and every fact keeps its source. Answers are permission-correct: an AI acting for a person only sees what that person can open in the source tool.
+
+## from disagreement to money that's actually back
+
+Every pass reads the tools side by side and runs checks for where money leaks: a deal won in the CRM with no invoice, a cancelled customer still marked active, paid seats nobody has used in 30 days, overlapping tools, renewals coming up with savings on them. Each finding is priced before anything happens, so the biggest reach a person first.
+
+Then Corpus fixes it in the tool - drafting the invoice in billing, putting a task on the deal owner - under an autonomy setting that decides whether it plans, asks or acts. On the next pass it reads the tool again; only findings that cleared count as recovered. Anything that didn't land is retried once, then handed to a person.
+
+## AI tools, coordinated
+
+Claude, ChatGPT, Copilot, Cursor and custom agents connect over MCP. They read the same verified facts, claim work from one shared queue, and hand off with context attached - so they stop contradicting and redoing each other's work. Correct a fact once and every connected AI reads the new version on its next question.
+
+## status
+
+Corpus is live at [corpuslabs.org](https://corpuslabs.org) with a free stack audit and an interactive demo, running on AWS infrastructure managed with Terraform.
