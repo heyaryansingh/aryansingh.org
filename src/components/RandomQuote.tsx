@@ -32,7 +32,11 @@ export default function RandomQuote() {
   }
 
   return (
-    <blockquote className="random-quote">
+    // ponytail: width grows with length so long quotes run wider instead of taller
+    <blockquote
+      className="random-quote"
+      style={{ maxWidth: `${Math.min(48, Math.max(34, quote.text.length / 8))}ch` }}
+    >
       <p className="random-quote__text">"{quote.text}"</p>
       <cite className="random-quote__author">- {quote.author}</cite>
 
@@ -41,7 +45,6 @@ export default function RandomQuote() {
           position: relative;
           padding: 0 0 0 1.5rem;
           margin: 0;
-          max-width: 380px;
           border: none;
         }
 
@@ -64,6 +67,7 @@ export default function RandomQuote() {
           margin: 0 0 0.5rem 0;
           font-style: italic;
           text-align: left;
+          text-wrap: pretty;
         }
 
         .random-quote__author {

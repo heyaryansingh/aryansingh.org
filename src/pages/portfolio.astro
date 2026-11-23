@@ -6,7 +6,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getSortedProjects, usedCategories, CATEGORY_META } from "../lib/projects";
 
-const projects = await getSortedProjects();
+const all = await getSortedProjects();
+// Corpus is the startup, not a portfolio project: featured on its own above the list.
+const corpus = all.find((p) => p.slug === "corpus");
+const projects = all.filter((p) => p !== corpus);
 const cats = usedCategories(projects);
 const byCat = cats.map((c) => ({
   cat: c,
@@ -24,6 +27,23 @@ const byCat = cats.map((c) => ({
         experiments. Click any for the full write-up.
       </p>
     </header>
+
+    {corpus && (
+      <section class="pf__startup" aria-labelledby="startup-title">
+        <p class="pf__skicker">My startup · Founder</p>
+        <h2 class="pf__stitle" id="startup-title">Corpus</h2>
+        <p class="pf__smission">Building the memory layer for research.</p>
+        <p class="pf__sbody">
+          Corpus turns everything a team knows (papers, protocols, meetings, decisions) into one
+          knowledge graph where every claim traces back to its source, and puts agents to work on
+          top of it. It started in research labs; now we're expanding it into corporate R&amp;D.
+        </p>
+        <div class="pf__slinks">
+          <a href="https://corpuslabs.org" target="_blank" rel="noopener">corpuslabs.org ↗</a>
+          <a href="/portfolio/corpus">The story so far →</a>
+        </div>
+      </section>
+    )}
 
     {byCat.map((group) => (
       <section class="pf__group">
@@ -71,4 +91,18 @@ const byCat = cats.map((c) => ({
     color: var(--color-text-tertiary); border: 1px solid var(--color-border); padding: 1px 5px; }
   .pf__rtag { display: block; font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.5; margin-top: 2px; }
   .pf__ryear { flex: 0 0 auto; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+
+  .pf__startup { margin-top: var(--space-2xl); padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 5%, transparent); border-radius: var(--radius-sm); }
+  @media (max-width: 600px) { .pf__startup { padding: var(--space-lg) var(--space-md); } }
+  .pf__skicker { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase;
+    letter-spacing: 0.16em; color: var(--color-accent); margin: 0; }
+  .pf__stitle { font-family: var(--font-serif); font-size: var(--text-3xl); font-weight: 500; margin: var(--space-xs) 0 0; letter-spacing: -0.02em; }
+  .pf__smission { font-family: var(--font-serif); font-style: italic; font-size: var(--text-lg); color: var(--color-text-primary); margin: var(--space-xs) 0 0; }
+  .pf__sbody { font-size: var(--text-base); color: var(--color-text-secondary); line-height: 1.7; margin: var(--space-md) 0 0; max-width: 38rem; }
+  .pf__slinks { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); }
+  .pf__slinks a { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text-primary);
+    text-decoration: none; border-bottom: 1px solid var(--color-border); padding-bottom: 2px; }
+  .pf__slinks a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 </style>

@@ -1,38 +1,40 @@
 ---
 title: "Corpus"
-tagline: "One truth for every tool and every AI"
-description: "The shared knowledge layer for a company: Corpus connects CRM, billing, support, trackers and AI tools into one verified graph, catches where they disagree and what it costs, fixes it inside the tools under rules you set, and checks every fix landed."
+tagline: "My startup: building the memory layer for research"
+description: "Corpus is the startup I founded to build the memory layer for research: one knowledge graph where every claim traces to its source, with agents working on top of it. Now expanding from research labs into corporate R&D."
 category: "ai"
 status: "active"
-year: "2026"
+year: "2025 – now"
 demo: "https://corpuslabs.org"
 closedSource: true
-techStack: ["TypeScript", "Node.js", "React", "PostgreSQL", "pgvector", "MCP", "Anthropic SDK", "AWS", "Terraform", "Cloudflare"]
-problem: "Every company's truth is split across tools that never check each other. The CRM says a renewal closed, billing never sent the invoice, and the AI tools repeat whichever source they read last - so money leaks quietly until the quarter closes."
-solution: "Built Corpus as one verified company graph: it matches the same customer, person and deal across every connected tool, keeps the source on every fact, prices each disagreement in dollars, drafts the fix inside the source tool under an autonomy setting, and re-reads the tool on the next pass to confirm the fix actually landed."
+pinned: true
+techStack: ["TypeScript", "React", "Node.js", "PostgreSQL", "pgvector", "MCP", "Anthropic SDK", "AWS", "Terraform", "Cloudflare"]
+problem: "Research runs on knowledge that lives in people's heads, scattered papers, old protocols, meeting notes and chat threads. When someone leaves, or a new person joins, that knowledge is lost or has to be rebuilt by hand, and AI tools can't help because they don't know what the team knows."
+solution: "Corpus keeps a team's knowledge in one graph where every claim links back to the paper, record or conversation it came from. It interviews people to fill the gaps, keeps the graph current as work changes, and runs agents on top of it: onboarding, inventory and safety docs, compliance records, grants and research support."
 learnings:
-  - "Provenance has to be a first-class field, not metadata: when every fact carries the tool it came from, when it was read and who changed it, disagreements become checkable findings instead of vague 'data quality' problems."
-  - "Trust in an autonomous operator is earned per kind of action: fixes people approved repeatedly, and that verifiably landed each time, can graduate to running without asking - and that permission stays revocable."
-  - "Counting only verified outcomes (money whose finding actually cleared on the next read) keeps the system honest; a drafted fix is not a recovered dollar."
-order: 20
+  - "Provenance has to be built in from the start. When every fact carries where it came from and who changed it, people trust the answers, and disagreements become things you can check rather than argue about."
+  - "The graph only stays useful if it keeps up on its own. Watching the tools a team already uses, and only asking a person when something is missing or contradictory, beats asking anyone to maintain a wiki."
+  - "Agents earn autonomy one kind of task at a time. Work people have approved again and again, and that verifiably landed, can graduate to running without asking, and that permission stays revocable."
+order: 0
 ---
 
-Corpus is the shared knowledge layer for a company - one truth that every tool and every AI reads from. It started as Lab Link, a local-first operating system for research labs, and grew into a general platform once the same problem showed up everywhere: each tool holds part of the truth, and none of them checks the others.
+Corpus is my startup. I founded it in 2025 with one mission: **build the memory layer for research.** Learn more at [corpuslabs.org](https://corpuslabs.org).
 
-## one verified graph
+## the problem
 
-Corpus connects the stack a company already pays for - CRM (HubSpot, Salesforce), billing (Stripe, QuickBooks), support (Zendesk, Intercom), trackers (Linear, Jira, GitHub), chat and docs - with read access to start. It resolves the same account, person and deal across every tool into one graph, and every fact keeps its source. Answers are permission-correct: an AI acting for a person only sees what that person can open in the source tool.
+A research group's real knowledge (why a protocol changed, what a failed experiment taught, who knows how the instrument behaves) lives in people's heads and in a scatter of papers, notebooks, meeting notes and chat threads. Every time someone graduates, leaves or joins, the team pays to rebuild it. AI tools don't fix this on their own; they only know what you paste into them.
 
-## from disagreement to money that's actually back
+## what Corpus does
 
-Every pass reads the tools side by side and runs checks for where money leaks: a deal won in the CRM with no invoice, a cancelled customer still marked active, paid seats nobody has used in 30 days, overlapping tools, renewals coming up with savings on them. Each finding is priced before anything happens, so the biggest reach a person first.
+- **One knowledge graph, with sources.** Papers, protocols, meetings, decisions and records become connected facts, and every claim traces back to where it came from.
+- **It fills its own gaps.** Corpus notices what's missing or contradictory and interviews the right person to fill it in.
+- **Agents on top.** Onboarding new members, keeping inventory and safety docs current, compliance records, grant writing and research support all run on the same verified memory.
+- **Every AI reads the same truth.** Claude, ChatGPT, Cursor and a team's own agents connect over MCP, so they answer from the team's knowledge rather than guessing, and only see what each person is allowed to see.
 
-Then Corpus fixes it in the tool - drafting the invoice in billing, putting a task on the deal owner - under an autonomy setting that decides whether it plans, asks or acts. On the next pass it reads the tool again; only findings that cleared count as recovered. Anything that didn't land is retried once, then handed to a person.
+## where it's going
 
-## AI tools, coordinated
+Corpus started with research labs. We're now expanding it into **corporate R&D**, where the same problem shows up at much larger scale: decades of experiments, reports and decisions spread across teams, sites and tools. The longer-term goal is a default workspace for R&D, one that does more of the routine work by itself as it earns trust.
 
-Claude, ChatGPT, Copilot, Cursor and custom agents connect over MCP. They read the same verified facts, claim work from one shared queue, and hand off with context attached - so they stop contradicting and redoing each other's work. Correct a fact once and every connected AI reads the new version on its next question.
+## how it's built
 
-## status
-
-Corpus is live at [corpuslabs.org](https://corpuslabs.org) with a free stack audit and an interactive demo, running on AWS infrastructure managed with Terraform.
+Corpus started as Lab Link, a local-first CLI and web app for running a lab. It is now a full platform: a React workspace, a Node and Postgres backend with pgvector for semantic search over the graph, an MCP server so any AI tool can plug in, and production infrastructure on AWS managed with Terraform.

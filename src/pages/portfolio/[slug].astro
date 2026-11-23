@@ -18,6 +18,8 @@ type Props = { project: ProjectEntry };
 const { project } = Astro.props;
 const d = project.data;
 const cat = CATEGORY_META[d.category];
+// ponytail: Corpus is the startup, so its page says so instead of a project category
+const isStartup = project.slug === "corpus";
 const status = STATUS_META[d.status];
 const { Content } = await project.render();
 ---
@@ -27,7 +29,7 @@ const { Content } = await project.render();
     <header class="cs__header">
       <a href="/portfolio" class="cs__back">← all projects</a>
       <p class="cs__cat" style={`--cat:${cat.color}`}>
-        {cat.label}
+        {isStartup ? "My startup · Founder" : cat.label}
         {status && <span class="cs__status" style={`--sc:${status.color}`}>{status.label}</span>}
         {d.year && <span class="cs__year">{d.year}</span>}
       </p>
@@ -44,7 +46,7 @@ const { Content } = await project.render();
         {d.demo && (
           <a class="cs__btn cs__btn--primary" href={d.demo} target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Live demo
+            {isStartup ? "corpuslabs.org" : "Live demo"}
           </a>
         )}
         {d.npm && (
