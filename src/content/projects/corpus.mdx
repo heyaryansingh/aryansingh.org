@@ -1,0 +1,40 @@
+---
+title: "Corpus"
+tagline: "My startup: building the memory layer for research"
+description: "Corpus is the startup I founded to build the memory layer for research: one knowledge graph where every claim traces to its source, with agents working on top of it. Now expanding from research labs into corporate R&D."
+category: "ai"
+status: "active"
+year: "2025 – now"
+demo: "https://corpuslabs.org"
+closedSource: true
+pinned: true
+techStack: ["TypeScript", "React", "Node.js", "PostgreSQL", "pgvector", "MCP", "Anthropic SDK", "AWS", "Terraform", "Cloudflare"]
+problem: "Research runs on knowledge that lives in people's heads, scattered papers, old protocols, meeting notes and chat threads. When someone leaves, or a new person joins, that knowledge is lost or has to be rebuilt by hand, and AI tools can't help because they don't know what the team knows."
+solution: "Corpus keeps a team's knowledge in one graph where every claim links back to the paper, record or conversation it came from. It interviews people to fill the gaps, keeps the graph current as work changes, and runs agents on top of it: onboarding, inventory and safety docs, compliance records, grants and research support."
+learnings:
+  - "Provenance has to be built in from the start. When every fact carries where it came from and who changed it, people trust the answers, and disagreements become things you can check rather than argue about."
+  - "The graph only stays useful if it keeps up on its own. Watching the tools a team already uses, and only asking a person when something is missing or contradictory, beats asking anyone to maintain a wiki."
+  - "Agents earn autonomy one kind of task at a time. Work people have approved again and again, and that verifiably landed, can graduate to running without asking, and that permission stays revocable."
+order: 0
+---
+
+Corpus is my startup. I founded it in 2025 with one mission: **build the memory layer for research.** Learn more at [corpuslabs.org](https://corpuslabs.org).
+
+## the problem
+
+A research group's real knowledge (why a protocol changed, what a failed experiment taught, who knows how the instrument behaves) lives in people's heads and in a scatter of papers, notebooks, meeting notes and chat threads. Every time someone graduates, leaves or joins, the team pays to rebuild it. AI tools don't fix this on their own; they only know what you paste into them.
+
+## what Corpus does
+
+- **One knowledge graph, with sources.** Papers, protocols, meetings, decisions and records become connected facts, and every claim traces back to where it came from.
+- **It fills its own gaps.** Corpus notices what's missing or contradictory and interviews the right person to fill it in.
+- **Agents on top.** Onboarding new members, keeping inventory and safety docs current, compliance records, grant writing and research support all run on the same verified memory.
+- **Every AI reads the same truth.** Claude, ChatGPT, Cursor and a team's own agents connect over MCP, so they answer from the team's knowledge rather than guessing, and only see what each person is allowed to see.
+
+## where it's going
+
+Corpus started with research labs. We're now expanding it into **corporate R&D**, where the same problem shows up at much larger scale: decades of experiments, reports and decisions spread across teams, sites and tools. The longer-term goal is a default workspace for R&D, one that does more of the routine work by itself as it earns trust.
+
+## how it's built
+
+Corpus started as Lab Link, a local-first CLI and web app for running a lab. It is now a full platform: a React workspace, a Node and Postgres backend with pgvector for semantic search over the graph, an MCP server so any AI tool can plug in, and production infrastructure on AWS managed with Terraform.
