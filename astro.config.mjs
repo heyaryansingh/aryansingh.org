@@ -9,6 +9,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
+  redirects: { '/portfolio/lablink': '/portfolio/corpus' },
   // Site URL for sitemap and canonical URLs
   site: 'https://aryansingh.org',
 
